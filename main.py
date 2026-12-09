@@ -27,10 +27,18 @@ def compose(fragments=FRAGMENTS) -> str:
     return " ".join(fragments)
 
 
-def build_line() -> str:
-    line = compose()
+def validate(line: str) -> str:
+    """Return the line unchanged if it fits the character gate.
+
+    The gate is the contest's hard rule (1..MAX_CHARS characters), so it
+    lives in one place and every built line passes through it.
+    """
     assert 1 <= len(line) <= MAX_CHARS, f"entry must be 1..{MAX_CHARS} chars, got {len(line)}"
     return line
+
+
+def build_line() -> str:
+    return validate(compose())
 
 
 def main() -> None:
